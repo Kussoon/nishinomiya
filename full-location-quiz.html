@@ -22,7 +22,17 @@
 }
 </style>
 <style id="kussoon-quiz-heading-style">h1.stage{margin:0}</style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-exclude-search="true" data-exclude-hash="true"></script>
+<script>
+window.kussoonUmamiBeforeSend = function (type, payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  for (const key of ['url', 'referrer']) {
+    if (typeof payload[key] === 'string') payload[key] = payload[key].split(/[?#]/)[0];
+  }
+  return payload;
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
+<style>svg [role="button"]:focus-visible{outline:3px solid #005fcc;outline-offset:2px}</style>
 </head>
 <body>
 <main class="app">
@@ -166,7 +176,14 @@ Promise.all([
   const grouped=new Map();
   geometries.forEach(g=>{const name=normalName(g.properties.S_NAME);if(!grouped.has(name))grouped.set(name,[]);grouped.get(name).push(g)});
   const features=[...grouped].map(([name,members])=>{const merged=topojson.merge(topology,members);const counts=new Map();members.forEach(g=>{const community=mapping.towns?.[g.properties.S_NAME]?.community||'岡田山';counts.set(community,(counts.get(community)||0)+1)});const community=[...counts].sort((a,b)=>b[1]-a[1])[0][0];merged.properties={S_NAME:name,community};return merged});
-  const group=L.geoJSON({type:'FeatureCollection',features},{style:baseStyle,onEachFeature(f,layer){const item={name:f.properties.S_NAME,community:f.properties.community,layer,center:layer.getBounds().getCenter()};items.push(item);itemByName.set(item.name,item);layer.on('click',()=>answer(item))}}).addTo(map);
+  const group=L.geoJSON({type:'FeatureCollection',features},{style:baseStyle,onEachFeature(f,layer){const item={name:f.properties.S_NAME,community:f.properties.community,layer,center:layer.getBounds().getCenter()};items.push(item);itemByName.set(item.name,item);layer.on('add',()=>{
+ const area=layer.getElement();
+ if(!area)return;
+ area.setAttribute('tabindex','0');
+ area.setAttribute('role','button');
+ area.setAttribute('aria-label','地図の区域 '+items.length);
+ area.addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();event.stopPropagation();if(event.repeat)return; answer(item);});
+});layer.on('click',()=>answer(item))}}).addTo(map);
   allBounds=group.getBounds();start();
 }).catch(err=>{console.error(err);byId('town').textContent='地図を読み込めませんでした';byId('feedback').textContent='データファイルを確認してください。'});
 
