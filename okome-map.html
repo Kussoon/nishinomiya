@@ -238,9 +238,9 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
     };
     const map = L.map('map', { zoomControl: false }).setView([34.7468, 135.3405], 13);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
-    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
-      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
-      maxZoom: 18
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+      maxZoom: 19
     }).addTo(map);
 
     const note = L.control({ position: 'bottomleft' });
