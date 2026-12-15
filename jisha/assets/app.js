@@ -5,9 +5,9 @@
     ? window.NISHINOMIYA_RELIGIOUS_SITES
     : [];
   const map = L.map("map", { zoomControl: true, preferCanvas: true });
-  L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png", {
-    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地図：国土地理院</a>',
-    maxZoom: 18,
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>',
+    maxZoom: 19,
   }).addTo(map);
 
   const cluster = L.markerClusterGroup({
