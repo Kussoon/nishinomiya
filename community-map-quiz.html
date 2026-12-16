@@ -84,7 +84,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
       <div id="communityOverview" aria-label="西宮市を26コミュニティに色分けした地図">
         <div class="map-status">地図を読み込んでいます…</div>
       </div>
-      <p class="map-note">岡田山は黄色で「1〜3 広田、4〜7 上ヶ原」を示しています。</p>
+      <p class="map-note">岡田山は上ヶ原、上甲東園は甲東、甲子園口北町は甲子園口で出題します。</p>
     </div>
     <div class="intro card">
       <p>全体図を確認したら、次は場所当てのクイズにチャレンジしてみましょう。</p>
@@ -291,7 +291,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
       merged.properties={community};
       return merged;
     });
-    const specialGeometry=geometries.find(item=>item.properties.S_NAME==='岡田山');
+    const specialGeometry=null;
     const overviewFeatures=[...communityFeatures];
     if(specialGeometry){
       const overviewSpecial=topojson.feature(topology,specialGeometry);
