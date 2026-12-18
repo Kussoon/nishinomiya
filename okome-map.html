@@ -217,7 +217,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
         <a href="/sources/">データ出典</a>
         <a href="/terms/">利用上の注意</a>
       </div>
-      <p class="privacy-note">「現在地」ボタンで取得した位置情報は端末上の地図表示にのみ使用し、本サイト運営者は収集・保存しません。</p>
+      <p>159店舗の位置は<a href="https://www.digital.go.jp/policies/base_registry_address">デジタル庁「アドレス・ベース・レジストリ」</a>と<a href="https://nlftp.mlit.go.jp/isj/">国土交通省「街区レベル位置参照情報」（令和7年）</a>をKussoonが加工して作成しました。残る5店舗は従来の位置です。</p><p class="privacy-note">「現在地」ボタンで取得した位置情報は端末上の地図表示にのみ使用し、本サイト運営者は収集・保存しません。</p>
     </div>
     <div class="controls">
       <div class="search-wrap">
@@ -267,7 +267,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
       return group.map(store => `
         <section class="popup-store">
           <h2 class="popup-title">${escapeHtml(store.name)}</h2>
-          <div class="address">西宮市${escapeHtml(store.address)}</div>
+          <div class="address">西宮市${escapeHtml(store.address)}</div><small>${escapeHtml(store.positionNote || "")}</small>
           <span class="condition">${CONDITIONS[store.condition]}</span><br>
           <a class="route" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('兵庫県西宮市' + store.address)}" target="_blank" rel="noopener">Googleマップで開く</a>
         </section>`).join('');
@@ -281,7 +281,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
       document.getElementById('search').blur();
     }
 
-    fetch('okome-stores.json').then(r => {
+    fetch('okome-stores.json?v=20261218').then(r => {
       if (!r.ok) throw new Error('店舗データを読み込めませんでした');
       return r.json();
     }).then(data => {
